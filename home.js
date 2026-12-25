@@ -10,12 +10,15 @@ function rotationOf(element) {
 
 function attachMagnetsAbovePhotos() {
   const home = document.querySelector('.fridge-home');
-  if (!home || home.querySelector('.magnet-layer')) return;
+  if (!home) return;
 
-  const layer = document.createElement('div');
-  layer.className = 'magnet-layer';
-  layer.setAttribute('aria-hidden', 'true');
-  home.append(layer);
+  let layer = home.querySelector('.magnet-layer');
+  if (!layer) {
+    layer = document.createElement('div');
+    layer.className = 'magnet-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    home.append(layer);
+  }
 
   const anchors = [...home.querySelectorAll('.rock-magnet, .profile-sheet-figure')]
     .map((magnet) => {
@@ -78,6 +81,47 @@ function attachMagnetsAbovePhotos() {
   const observer = new ResizeObserver(updatePositions);
   anchors.forEach(({ owner }) => observer.observe(owner));
   home._updateMagnetPositions = updatePositions;
+
+  layer.querySelectorAll('.free-magnet').forEach((magnet) => {
+    if (magnet.dataset.dragReady) return;
+    magnet.dataset.dragReady = 'true';
+    magnet.addEventListener('dragstart', (event) => event.preventDefault());
+
+    let pointerId = null;
+    let startX = 0;
+    let startY = 0;
+    let startLeft = 0;
+    let startTop = 0;
+
+    magnet.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      event.preventDefault();
+      pointerId = event.pointerId;
+      startX = event.clientX;
+      startY = event.clientY;
+      startLeft = magnet.offsetLeft;
+      startTop = magnet.offsetTop;
+      magnet.style.zIndex = String(++topCardZ);
+      magnet.classList.add('is-moving');
+      magnet.setPointerCapture(pointerId);
+    });
+
+    magnet.addEventListener('pointermove', (event) => {
+      if (event.pointerId !== pointerId) return;
+      const maxLeft = Math.max(0, layer.clientWidth - magnet.offsetWidth);
+      const maxTop = Math.max(0, layer.clientHeight - magnet.offsetHeight);
+      magnet.style.left = `${Math.max(0, Math.min(maxLeft, startLeft + event.clientX - startX))}px`;
+      magnet.style.top = `${Math.max(0, Math.min(maxTop, startTop + event.clientY - startY))}px`;
+    });
+
+    const stopMoving = (event) => {
+      if (event.pointerId !== pointerId) return;
+      pointerId = null;
+      magnet.classList.remove('is-moving');
+    };
+    magnet.addEventListener('pointerup', stopMoving);
+    magnet.addEventListener('pointercancel', stopMoving);
+  });
 }
 
 if (document.readyState === 'complete') attachMagnetsAbovePhotos();

@@ -30,6 +30,7 @@ Use this as the art direction and interaction reference for future updates.
 ## Page behavior
 
 - Keep category cards as links to their separate pages.
+- Keep fridge magnets in a top-level overlay so they can be dragged freely over the fridge and cards without breaking their position relative to a card when they are card-attached. Freely placed magnets reset to their authored positions on refresh.
 - When publishing stylesheet edits, update the stylesheet query version in each HTML page so browsers fetch the latest CSS instead of reusing a cached copy.
 - Keep home photos in optimized display-size JPEG copies so the full-resolution supplied originals don't need to load on the landing page. Keep local system font stacks to avoid blocking first paint on external font requests.
 - Essay cards should open the specific Substack post. Show the first ten posts, then show “Load more” only when additional posts are available.
