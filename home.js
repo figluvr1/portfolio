@@ -1,6 +1,88 @@
 const cards = document.querySelectorAll('.fridge-card');
 let topCardZ = 10;
 
+function rotationOf(element) {
+  const transform = getComputedStyle(element).transform;
+  if (!transform || transform === 'none') return 0;
+  const matrix = new DOMMatrixReadOnly(transform);
+  return Math.atan2(matrix.b, matrix.a);
+}
+
+function attachMagnetsAbovePhotos() {
+  const home = document.querySelector('.fridge-home');
+  if (!home || home.querySelector('.magnet-layer')) return;
+
+  const layer = document.createElement('div');
+  layer.className = 'magnet-layer';
+  layer.setAttribute('aria-hidden', 'true');
+  home.append(layer);
+
+  const anchors = [...home.querySelectorAll('.rock-magnet, .profile-sheet-figure')]
+    .map((magnet) => {
+      const owner = magnet.closest('.fridge-card');
+      if (!owner || !owner.offsetWidth || !owner.offsetHeight) return null;
+
+      const width = magnet.offsetWidth;
+      const height = magnet.offsetHeight;
+      const origin = getComputedStyle(owner).transformOrigin.split(' ').map(parseFloat);
+      const ownerOriginX = origin[0] || owner.offsetWidth / 2;
+      const ownerOriginY = origin[1] || owner.offsetHeight / 2;
+      const ownAngle = rotationOf(magnet);
+      const ownerAngle = rotationOf(owner);
+      const centerX = magnet.offsetLeft + width / 2;
+      const centerY = magnet.offsetTop + height / 2;
+
+      magnet.classList.add('global-magnet');
+      layer.append(magnet);
+
+      return {
+        magnet,
+        owner,
+        centerXRatio: centerX / owner.offsetWidth,
+        centerYRatio: centerY / owner.offsetHeight,
+        widthRatio: width / owner.offsetWidth,
+        heightRatio: height / owner.offsetHeight,
+        ownerOriginXRatio: ownerOriginX / owner.offsetWidth,
+        ownerOriginYRatio: ownerOriginY / owner.offsetHeight,
+        combinedAngle: ownerAngle + ownAngle,
+      };
+    })
+    .filter(Boolean);
+
+  const updatePositions = () => {
+    anchors.forEach((anchor) => {
+      const { magnet, owner } = anchor;
+      const width = owner.offsetWidth * anchor.widthRatio;
+      const height = owner.offsetHeight * anchor.heightRatio;
+      const originX = owner.offsetWidth * anchor.ownerOriginXRatio;
+      const originY = owner.offsetHeight * anchor.ownerOriginYRatio;
+      const localX = owner.offsetWidth * anchor.centerXRatio;
+      const localY = owner.offsetHeight * anchor.centerYRatio;
+      const cos = Math.cos(rotationOf(owner));
+      const sin = Math.sin(rotationOf(owner));
+      const rotatedX = originX + cos * (localX - originX) - sin * (localY - originY);
+      const rotatedY = originY + sin * (localX - originX) + cos * (localY - originY);
+      const dragX = Number(owner.dataset.dragX || 0);
+      const dragY = Number(owner.dataset.dragY || 0);
+
+      magnet.style.width = `${width}px`;
+      magnet.style.height = `${height}px`;
+      magnet.style.left = `${owner.offsetLeft + rotatedX - width / 2 + dragX}px`;
+      magnet.style.top = `${owner.offsetTop + rotatedY - height / 2 + dragY}px`;
+      magnet.style.transform = `rotate(${anchor.combinedAngle}rad)`;
+    });
+  };
+
+  updatePositions();
+  window.addEventListener('resize', updatePositions);
+  const observer = new ResizeObserver(updatePositions);
+  anchors.forEach(({ owner }) => observer.observe(owner));
+  home._updateMagnetPositions = updatePositions;
+}
+
+if (document.readyState === 'complete') attachMagnetsAbovePhotos();
+else window.addEventListener('load', attachMagnetsAbovePhotos, { once: true });
+
 cards.forEach((card) => {
   let pointerId = null;
   let startX = 0;
@@ -34,6 +116,7 @@ cards.forEach((card) => {
       card.dataset.dragX = String(cardX + dx);
       card.dataset.dragY = String(cardY + dy);
       card.style.translate = `${cardX + dx}px ${cardY + dy}px`;
+      document.querySelector('.fridge-home')?._updateMagnetPositions?.();
       if (!raised) {
         card.style.zIndex = String(++topCardZ);
         raised = true;
