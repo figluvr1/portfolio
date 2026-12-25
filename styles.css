@@ -105,7 +105,7 @@ a { color: inherit; text-decoration: none; }
 .fridge-card.is-dragging { z-index: 8; cursor: grabbing; transition: none; }
 .fridge-card.is-placed { z-index: 3; }
 .card-hover-overlay { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; background: #25241fcc; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
-.fridge-card .card-hover-overlay { inset: auto 10% 8%; min-height: 52px; padding: 8px 7px; border: 1px solid #6c645844; background: #eee9dfd9; box-shadow: 0 2px 5px #16130e4a, inset 0 1px #fff9; opacity: 1; }
+.fridge-card .card-hover-overlay { inset: auto 8% 9%; min-height: 0; padding: 0; background: transparent; opacity: 1; }
 .card-hover-word { display: flex; width: 100%; flex-wrap: nowrap; align-items: center; justify-content: center; gap: clamp(1px, .45vw, 5px); }
 .card-hover-word img { display: block; width: auto; max-width: 8.6%; min-width: 0; height: clamp(20px, 2.65vw, 34px); object-fit: contain; filter: drop-shadow(0 1px 1px #44371e66); transform: translateY(var(--letter-rise, 0)) rotate(var(--letter-tilt, 0deg)); transform-origin: 50% 54%; }
 .home-title { gap: clamp(1px, .5vw, 6px); }
@@ -125,6 +125,8 @@ a { color: inherit; text-decoration: none; }
   transform: rotate(-17deg);
 }
 .projects-magnet { top: 6%; left: 23%; width: 46px; height: 55px; transform: rotate(18deg); }
+.essays-magnet { top: 5%; left: 64%; width: 50px; height: 60px; transform: rotate(-11deg); }
+.gatherings-magnet { top: 5%; left: 64%; width: 51px; height: 61px; transform: rotate(15deg); }
 
 /* Shared page details */
 .home-icon {
@@ -251,7 +253,7 @@ a { color: inherit; text-decoration: none; }
   .gatherings-card { top: 950px; left: 18vw; width: min(299px, 45vw); }
   .essay-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
   .essay-card { height: 210px; }
-  .fridge-card .card-hover-overlay { min-height: 42px; padding: 6px 5px; }
+  .fridge-card .card-hover-overlay { bottom: 8%; }
   .card-hover-word img { height: clamp(18px, 3.2vw, 25px); }
   .page-header { gap: 12px; }
   .bubble-heading { gap: 3px; height: 44px; }
