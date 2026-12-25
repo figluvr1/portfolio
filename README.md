@@ -18,7 +18,7 @@ A small, static portfolio site. Open `index.html` in a browser to preview it; th
 - Edit the short introduction and category links in `about/index.html` as your bio takes shape.
 - Change `hello@ashleychang.com` to the email address you want to publish.
 
-The Essays gallery reads ten posts at a time from Ashley's public Substack archive through a CORS proxy. It caches successful responses where the browser allows it, loads cover images lazily, and fetches the next group only when requested.
+The Essays gallery reads the 20 latest posts from Ashley's public Substack RSS feed through a CORS proxy, showing ten at a time. It caches the feed for ten minutes per browser session and loads cover images lazily. Substack's RSS feed is limited to 20 posts; its older archive endpoint is undocumented and can be rate-limited.
 
 ## Publish with GitHub Pages
 

@@ -77,14 +77,14 @@ a { color: inherit; text-decoration: none; }
 .profile-sheet-name {
   left: 15%;
   width: 70%;
-  top: 19%;
+  top: 72%;
   font: italic 500 clamp(15px, 1.72vw, 21px)/1.2 var(--serif);
   letter-spacing: .01em;
 }
 .profile-sheet-role {
   left: 10%;
   width: 80%;
-  top: 76%;
+  top: 83%;
   font: italic 500 clamp(10px, 1.2vw, 15px)/1.3 var(--serif);
   letter-spacing: .015em;
 }
