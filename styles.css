@@ -48,17 +48,19 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
 .profile-photo-pin { top: -6%; left: 52%; width: 17%; height: auto; transform: rotate(-9deg); }
 .profile-label-card {
   z-index: 6;
-  top: 38vh;
+  top: calc(6vh + min(336px, 31.2vw));
   left: 3vw;
   width: min(340px, 29vw);
+  aspect-ratio: 1756 / 1000;
+  display: block;
   overflow: visible;
   transform: rotate(1.4deg);
   background: transparent;
   box-shadow: none;
 }
 .profile-label-card:hover { box-shadow: none; }
-.profile-label-art { display: block; width: 100%; height: auto; filter: drop-shadow(0 7px 11px #1115); }
-.profile-label-figure { position: absolute; z-index: 4; top: -15%; left: 53%; width: 15%; height: auto; object-fit: contain; transform: rotate(8deg); filter: drop-shadow(0 2px 3px #17140f70); pointer-events: none; }
+.profile-label-art { position: absolute; z-index: 1; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 7px 11px #1115); }
+.profile-label-figure { position: absolute; z-index: 4; top: -11%; left: 53%; width: 12%; height: auto; object-fit: contain; transform: rotate(8deg); filter: drop-shadow(0 2px 3px #17140f70); pointer-events: none; }
 .profile-label-card .card-hover-overlay { z-index: 5; }
 .profile-photo-card:hover .card-hover-overlay, .profile-photo-card:focus-visible .card-hover-overlay, .profile-label-card:hover .card-hover-overlay, .profile-label-card:focus-visible .card-hover-overlay { opacity: 1; }
 .fridge-categories { position: static; width: auto; }
@@ -116,7 +118,6 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
 .magnet-layer .global-magnet { position: absolute; z-index: 1; top: auto; right: auto; bottom: auto; left: auto; margin: 0; }
 .free-magnet { position: absolute; z-index: 2; display: block; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0 1px 2px #17140f55); cursor: url('assets/cursor-miffy.png?v=miffy-5') 12 30, pointer; pointer-events: auto; touch-action: none; user-select: none; }
 .free-magnet.is-moving { cursor: url('assets/cursor-miffy.png?v=miffy-5') 12 30, pointer; filter: drop-shadow(0 2px 3px #17140f66); }
-.blueberry-magnet { top: 68%; left: 5%; width: 58px; transform: rotate(-9deg); }
 .pink-star-magnet { top: 67vh; left: 20vw; width: 72px; transform: rotate(7deg); }
 .tomato-magnet { top: 77%; left: 39%; width: 58px; transform: rotate(8deg); }
 .party-cat-magnet { top: 48vh; left: 80vw; width: 58px; filter: drop-shadow(0 1px 2px #17140f40); transform: rotate(-6deg); }
@@ -200,8 +201,8 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
 .pottery-gallery-page { min-height: 100svh; padding: 105px 5vw 70px; }
 .pottery-photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: clamp(14px, 2.4vw, 32px); width: min(1280px, 100%); margin: 0 auto; }
 .event-grid .essay-cover { object-fit: cover; object-position: center; }
-.event-detail-subtitle { width: fit-content; max-width: min(900px, 100%); margin: 0 auto 26px; padding: 9px 13px; border-radius: 2px; background: #f2e4a4; color: #242722; font: 600 clamp(13px, 1.4vw, 17px)/1.5 var(--mono); letter-spacing: .035em; text-align: center; box-shadow: 0 2px 5px #17140f1c; }
-.event-description-link { position: relative; z-index: 10; display: inline-block; padding: 1px 2px; color: #1c355e; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: pointer; pointer-events: auto; }
+.event-detail-subtitle { width: fit-content; max-width: min(900px, 100%); margin: 0 auto 10px; padding: 9px 13px; border-radius: 2px; background: #f2e4a4; color: #242722; font: 600 clamp(13px, 1.4vw, 17px)/1.5 var(--mono); letter-spacing: .035em; text-align: center; box-shadow: 0 2px 5px #17140f1c; }
+.event-description-link { position: relative; z-index: 10; display: table; margin: 0 auto 26px; padding: 9px 13px; border-radius: 2px; background: #f2e4a4; color: #1c355e; box-shadow: 0 2px 5px #17140f1c; font: 700 clamp(13px, 1.4vw, 17px)/1.5 var(--mono); letter-spacing: .035em; text-align: center; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: pointer; pointer-events: auto; }
 .event-photo-grid { margin-top: 0; }
 .event-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 7px; margin: 0 auto 23px; }
 .event-title-word { height: auto; margin: 0; gap: 2px; }
@@ -257,7 +258,7 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
   body { background-image: url('assets/home-fridge-metal-mobile.jpg'); }
   .fridge-home { height: auto; min-height: 1370px; overflow: hidden; }
   .profile-photo-card { top: 34px; left: 5vw; width: min(190px, 54vw); }
-  .profile-label-card { top: 202px; left: 18vw; width: min(260px, 68vw); }
+  .profile-label-card { top: calc(34px + min(228px, 64.8vw)); left: 0; width: min(240px, 42vw); }
   .essays-card { top: 300px; left: 42vw; width: min(325px, 50vw); }
   .projects-card { top: 625px; right: 4vw; left: auto; width: min(306px, 46vw); }
   .gatherings-card { top: 925px; left: 18vw; width: min(299px, 45vw); }
@@ -272,7 +273,6 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
   .projects-magnet { top: -6%; right: 7%; left: auto; width: 48px; height: 56px; }
   .gatherings-magnet { top: 1%; left: 70%; width: 58px; height: 39px; transform: rotate(-10deg); }
   .tomato-magnet { top: 40%; left: 4%; width: 54px; transform: rotate(-8deg); }
-  .blueberry-magnet { top: 54%; left: 3%; width: 54px; transform: rotate(10deg); }
   .pink-star-magnet { top: 78%; left: 80%; width: 58px; transform: rotate(-8deg); }
   .party-cat-magnet { top: 62%; left: 4%; width: 54px; transform: rotate(-6deg); }
   .essay-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 24px; }
@@ -288,7 +288,7 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
 @media (max-width: 520px) {
   .fridge-home { min-height: 1420px; }
   .profile-photo-card { top: 24px; left: 5vw; width: min(175px, 54vw); }
-  .profile-label-card { top: 188px; left: 18vw; width: min(240px, 64vw); }
+  .profile-label-card { top: calc(24px + min(210px, 64.8vw)); left: 3vw; width: min(200px, 54vw); }
   .essays-card { top: 365px; left: 8vw; width: min(290px, 76vw); }
   .projects-card { top: 640px; right: 6vw; left: auto; width: min(285px, 74vw); }
   .gatherings-card { top: 930px; left: 14vw; width: min(285px, 74vw); }

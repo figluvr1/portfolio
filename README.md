@@ -4,10 +4,9 @@ A small, static portfolio site. Open `index.html` in a browser to preview it; th
 
 ## Personalize it
 
-- The home page uses a fridge-board layout: a pinned profile sheet and scattered clickable photo cards for Essays, Projects, and Events.
-- The profile sheet links to `about/index.html`; its small figurine magnet is `assets/magnet-girl.png`.
+- The home page uses a fridge-board layout with an about photo pinned by a blueberry, a name card held by the figurine magnet, and clickable photo cards for Essays, Projects, and Events. Both about pieces link to `about/index.html`.
+- The name card artwork is based on `assets/ashley-name-card-source.png` and rendered by `assets/ashley-name-card.svg`.
 - Essays and Projects use individual transparent glyphs in `assets/bubble-letters/`.
-- The profile sheet, portrait, figurine magnet, name, and type-in role text are layered in `index.html` and `styles.css`.
 - The home fridge has movable tomato, blueberry, and pink-star character magnets. Their authored positions return when the page is reloaded.
 - The small Miffy cursor is `assets/cursor-miffy.png`.
 - Drag the home photo cards around the fridge; their authored positions return when the page is reloaded.
