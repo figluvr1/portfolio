@@ -264,7 +264,7 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
 .about-paper-panel { position: relative; flex: 0 1 430px; width: min(430px, 48vw); margin: 0; transform: rotate(-1deg); }
 .about-paper-image { display: block; width: 100%; height: auto; filter: drop-shadow(0 7px 12px #17150f45); }
 .about-blueberry-magnet { position: absolute; top: 8%; left: 48%; z-index: 2; width: clamp(44px, 10vw, 62px); height: auto; transform: rotate(9deg); filter: drop-shadow(0 2px 2px #17140f66); }
-.about-paper-copy { position: absolute; z-index: 2; top: 35%; left: 30%; width: 54%; margin: 0; color: #343228; font: 600 clamp(13px, 1.7vw, 16px)/1.5 var(--typewriter); letter-spacing: .005em; text-align: left; }
+.about-paper-copy { position: absolute; z-index: 2; top: 31%; left: 25%; width: 64%; margin: 0; color: #343228; font: 600 clamp(13px, 1.7vw, 16px)/1.5 var(--typewriter); letter-spacing: .005em; text-align: left; }
 .about-reading-log { flex: 0 1 275px; width: min(275px, 30vw); aspect-ratio: 750 / 629; margin: 0; transform: rotate(.65deg); }
 .reading-log-paper { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; filter: drop-shadow(0 6px 12px #17150f40); }
 .reading-log-magnet { position: absolute; z-index: 4; top: -4%; left: 45%; width: clamp(38px, 8vw, 55px); height: auto; transform: rotate(8deg); filter: drop-shadow(0 2px 3px #17140f70); }
