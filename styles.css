@@ -49,7 +49,7 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
 .profile-label-card {
   z-index: 6;
   top: calc(6vh + min(336px, 31.2vw));
-  left: 3vw;
+  left: calc(4vw + min(42px, 4vw));
   width: min(340px, 29vw);
   aspect-ratio: 1756 / 1000;
   display: block;
@@ -141,6 +141,7 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
 .page-header .home-icon img { width: 50px; height: 64px; }
 .bubble-heading { display: flex; align-items: center; gap: 5px; height: 56px; margin: 0; }
 .bubble-heading img { display: block; width: auto; max-width: 42px; height: 40px; object-fit: contain; filter: drop-shadow(0 1px 1px #17181766); transform: translateY(var(--letter-rise, 0)) rotate(var(--letter-tilt, 0deg)); transform-origin: 50% 54%; }
+.bubble-heading-space { display: block; width: clamp(8px, 1.5vw, 20px); flex: 0 0 auto; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .eyebrow { margin: 0 0 17px; color: var(--red); font: 10px var(--mono); letter-spacing: .1em; }
 .period { color: var(--red); }
@@ -236,19 +237,28 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
 
 /* About */
 .about-paper-page { min-height: 100svh; padding: 72px 20px 40px; }
-.about-home-icon { position: fixed; top: 10px; left: 16px; z-index: 20; width: 54px; height: 68px; }
-.about-home-icon img { width: 50px; height: 64px; }
-.about-paper-panel { position: relative; width: min(460px, 92vw); margin: 0 auto; transform: rotate(-1deg); }
+.about-page-header { position: relative; top: auto; left: auto; width: max-content; margin: -63px auto 20px; }
+.about-card-layout { display: flex; align-items: center; justify-content: center; gap: clamp(26px, 6vw, 84px); width: min(100%, 1080px); margin: 0 auto 70px; }
+.about-hover-card { position: relative; isolation: isolate; transition: filter .2s ease, transform .2s ease; }
+.about-hover-card::after { position: absolute; z-index: 3; inset: 0; border-radius: 2px; background: #f2d979; content: ''; opacity: 0; mix-blend-mode: multiply; pointer-events: none; transition: opacity .2s ease; }
+.about-hover-card:hover::after, .about-hover-card:focus-within::after { opacity: .2; }
+.about-paper-panel { position: relative; flex: 0 1 430px; width: min(430px, 48vw); margin: 0; transform: rotate(-1deg); }
 .about-paper-image { display: block; width: 100%; height: auto; filter: drop-shadow(0 7px 12px #17150f45); }
 .about-blueberry-magnet { position: absolute; top: 8%; left: 48%; z-index: 2; width: clamp(44px, 10vw, 62px); height: auto; transform: rotate(9deg); filter: drop-shadow(0 2px 2px #17140f66); }
 .about-paper-copy { position: absolute; top: 48%; left: 21%; width: 62%; margin: 0; color: #343228; font: 600 clamp(14px, 3vw, 19px)/1.55 var(--typewriter); letter-spacing: .015em; text-align: center; }
-.about-reading-log { position: relative; width: min(420px, 90vw); margin: 70px auto 90px; transform: rotate(.65deg); }
+.about-reading-log { flex: 0 1 275px; width: min(275px, 30vw); margin: 0; transform: rotate(.65deg); }
 .reading-log-paper { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 12px #17150f40); }
-.reading-log-entries { position: absolute; top: 24.5%; left: 2.2%; width: 95.6%; height: 16.8%; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); color: #2a3040; font: 500 clamp(8px, 2.1vw, 11px)/1.25 var(--typewriter); }
+.reading-log-entries { position: absolute; top: 24.5%; left: 2.2%; width: 95.6%; height: 16.8%; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); color: #2a3040; font: 700 clamp(8px, 1.75vw, 11px)/1.25 var(--typewriter); }
 .reading-log-row { display: grid; grid-template-columns: 25% 75%; align-items: center; min-width: 0; }
 .reading-log-month, .reading-log-title { min-width: 0; padding: 0 5px; }
 .reading-log-title { overflow-wrap: anywhere; }
 .reading-log-title em { font-style: italic; }
+
+@media (max-width: 700px) {
+  .about-card-layout { flex-direction: column; gap: 34px; }
+  .about-paper-panel { flex-basis: auto; width: min(430px, 88vw); }
+  .about-reading-log { flex-basis: auto; width: min(235px, 55vw); }
+}
 
 @media (max-width: 900px) {
   .essay-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 38px 28px; }
@@ -258,7 +268,7 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
   body { background-image: url('assets/home-fridge-metal-mobile.jpg'); }
   .fridge-home { height: auto; min-height: 1370px; overflow: hidden; }
   .profile-photo-card { top: 34px; left: 5vw; width: min(190px, 54vw); }
-  .profile-label-card { top: calc(34px + min(228px, 64.8vw)); left: 0; width: min(240px, 42vw); }
+  .profile-label-card { top: calc(34px + min(228px, 64.8vw)); left: 11vw; width: min(240px, 42vw); }
   .essays-card { top: 300px; left: 42vw; width: min(325px, 50vw); }
   .projects-card { top: 625px; right: 4vw; left: auto; width: min(306px, 46vw); }
   .gatherings-card { top: 925px; left: 18vw; width: min(299px, 45vw); }
@@ -288,7 +298,7 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
 @media (max-width: 520px) {
   .fridge-home { min-height: 1420px; }
   .profile-photo-card { top: 24px; left: 5vw; width: min(175px, 54vw); }
-  .profile-label-card { top: calc(24px + min(210px, 64.8vw)); left: 3vw; width: min(200px, 54vw); }
+  .profile-label-card { top: calc(24px + min(210px, 64.8vw)); left: 12vw; width: min(200px, 54vw); }
   .essays-card { top: 365px; left: 8vw; width: min(290px, 76vw); }
   .projects-card { top: 640px; right: 6vw; left: auto; width: min(285px, 74vw); }
   .gatherings-card { top: 930px; left: 14vw; width: min(285px, 74vw); }

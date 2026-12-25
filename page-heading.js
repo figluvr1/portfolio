@@ -9,6 +9,13 @@ document.querySelectorAll('.bubble-heading[data-word], .card-hover-word[data-wor
   };
 
   [...word].forEach((letter, index) => {
+    if (letter === ' ') {
+      const gap = document.createElement('span');
+      gap.className = 'bubble-heading-space';
+      gap.setAttribute('aria-hidden', 'true');
+      heading.append(gap);
+      return;
+    }
     const glyph = document.createElement('img');
     glyph.src = `${assetBase}${letter}.png`;
     glyph.alt = '';
