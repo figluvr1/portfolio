@@ -30,6 +30,7 @@ Use this as the art direction and interaction reference for future updates.
 ## Page behavior
 
 - Keep category cards as links to their separate pages.
+- When publishing stylesheet edits, update the stylesheet query version in each HTML page so browsers fetch the latest CSS instead of reusing a cached copy.
 - Essay cards should open the specific Substack post. Show the first ten posts, then show “Load more” only when additional posts are available.
 - Keep the home icon on interior pages so visitors can return to the fridge.
 - Preserve accessible link names and useful image alt text when moving or restyling elements.
