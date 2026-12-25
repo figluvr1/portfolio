@@ -191,26 +191,21 @@ a { color: inherit; text-decoration: none; }
 .work-section { padding: 90px 12vw 110px; }
 .portfolio-page .section-heading { margin-bottom: 38px; }
 .portfolio-page .section-heading h1 { margin: 0; font: 500 clamp(38px, 5vw, 58px)/1 var(--serif); letter-spacing: -.05em; }
-.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
-.project-card { display: block; min-width: 0; padding: 13px; border: 1px solid #c7c2b7; background: linear-gradient(145deg, #faf8f2, #e8e4da); box-shadow: 0 2px 3px #1113, 0 10px 18px #1114; transition: transform .2s ease; }
-.project-card:hover { transform: translateY(-4px) rotate(0); }
-.card-art { position: relative; display: flex; height: 330px; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 3px 14px #4a412b19; }
-.book-art { color: #384337; background: #cbd0c0; transform: rotate(-1deg); }
+.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 260px)); justify-content: center; gap: 34px 28px; max-width: 760px; margin: 0 auto; }
+.project-paper-card { width: min(100%, 260px); justify-self: center; }
+.project-paper-art { position: relative; display: flex; width: 100%; height: 58%; flex: 0 0 58%; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+.project-paper-art.book-art { transform: none; }
+.project-paper-art .art-small, .project-paper-art .art-byline { font-size: 6px; }
+.project-paper-art strong { z-index: 1; margin: 5px 0; font: 600 30px/.82 var(--serif); letter-spacing: -.08em; text-align: center; }
+.project-paper-art .book-illustration { right: 10px; bottom: 7px; font-size: 25px; }
+.project-detail-page { min-height: 100svh; display: grid; place-items: center; padding: 100px 8vw 70px; }
+.project-detail-paper { width: min(760px, 100%); margin: 0; padding: 16px; border: 1px solid #c7c2b7; background: url('assets/essay-paper.png') center / 100% 100% no-repeat; box-shadow: 0 3px 8px #1113, 0 16px 28px #1114; transform: rotate(-.5deg); }
+.project-detail-paper img { display: block; width: 100%; max-height: 68svh; object-fit: contain; box-shadow: 0 2px 6px #17191a22; }
+.project-detail-paper figcaption { padding: 14px 3px 2px; color: #242627; font: 600 14px/1.35 var(--mono); }
+.project-paper-art.book-art { color: #384337; background: #cbd0c0; }
 .art-small, .art-byline { z-index: 1; font: 8px var(--mono); letter-spacing: .08em; }
-.book-art strong { z-index: 1; margin: 15px 0 10px; font: 600 52px/.82 var(--serif); letter-spacing: -.08em; text-align: center; }
 .book-art strong i { color: #ab5849; font-weight: 500; }
-.book-illustration { position: absolute; right: 24px; bottom: 38px; z-index: 1; color: #b65c46; font-size: 50px; }
-.event-art { align-items: flex-start; padding: 38px 42px; color: #f1e5d6; background: #b87362; transform: rotate(1deg); }
-.event-kicker, .event-bottom { font: 8px var(--mono); letter-spacing: .08em; }
-.event-art strong { z-index: 1; margin-top: 31px; font: 500 43px/.85 var(--serif); letter-spacing: -.06em; }
-.event-art strong i { font-weight: 500; }
-.event-doodle { position: absolute; top: 72px; right: 27px; font-size: 67px; opacity: .5; }
-.event-bottom { position: absolute; bottom: 25px; left: 42px; }
-.card-meta { display: flex; align-items: center; justify-content: space-between; padding: 20px 0 9px; border-bottom: 1px solid var(--line); }
-.category { color: var(--red); font: 8px var(--mono); letter-spacing: .1em; }
-.card-meta h2 { margin: 5px 0 0; font: 500 16px var(--serif); }
-.card-arrow { font-size: 19px; }
-.project-card > p { max-width: 290px; margin: 11px 0 0; color: var(--muted); font: 11px/1.6 var(--sans); }
+.book-illustration { position: absolute; right: 10px; bottom: 7px; z-index: 1; color: #b65c46; font-size: 25px; }
 
 /* Gatherings */
 .gathering-page { min-height: 100svh; }
@@ -279,8 +274,7 @@ a { color: inherit; text-decoration: none; }
   .essay-info { padding-top: 8px; }
   .essays-section { padding: 88px 5vw 50px; }
   .work-section { padding: 68px 7vw; }
-  .project-grid { grid-template-columns: 1fr; gap: 30px; }
-  .card-art { height: 360px; }
+  .project-grid { gap: 24px 17px; }
   .gathering-feature { grid-template-columns: 1fr; gap: 45px; padding: 68px 11vw; }
   .feature-photo { width: 85%; height: 360px; margin: auto; }
 }
@@ -289,6 +283,7 @@ a { color: inherit; text-decoration: none; }
   .bubble-heading { gap: 2px; }
   .bubble-heading img { height: 24px; max-width: 27px; }
   .essay-grid { grid-template-columns: 1fr; }
+  .project-grid { grid-template-columns: 1fr; }
   .essay-card { height: 205px; }
 }
 
