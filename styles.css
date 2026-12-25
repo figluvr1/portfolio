@@ -124,8 +124,8 @@ a { color: inherit; text-decoration: none; }
 .card-hover-word img { display: block; width: auto; max-width: 8.6%; min-width: 0; height: clamp(20px, 2.65vw, 34px); object-fit: contain; filter: drop-shadow(0 1px 1px #44371e66); transform: translateY(var(--letter-rise, 0)) rotate(var(--letter-tilt, 0deg)); transform-origin: 50% 54%; }
 .home-title { gap: clamp(1px, .5vw, 6px); }
 .fridge-title { position: absolute; z-index: 20; display: flex; align-items: center; justify-content: center; pointer-events: none; }
-.essays-title { top: 8%; left: 10%; width: 64%; height: 17%; }
-.essays-title .card-hover-word { gap: clamp(1px, .25vw, 3px); }
+.essays-title { top: 8%; left: 48%; width: 50%; height: 19%; }
+.essays-title .card-hover-word { justify-content: flex-start; gap: clamp(4px, .75vw, 12px); }
 .projects-title { right: -3%; bottom: 0; left: 28%; width: 75%; height: 18%; }
 .projects-title .card-hover-word { gap: clamp(1px, .25vw, 3px); }
 .projects-title .card-hover-word img { max-width: 9.5%; height: clamp(24px, 3vw, 38px); filter: drop-shadow(0 2px 2px #16120fee) drop-shadow(0 0 1px #16120e); }
@@ -148,9 +148,9 @@ a { color: inherit; text-decoration: none; }
   filter: drop-shadow(0 2px 3px #1118);
   transform: rotate(-17deg);
 }
-.projects-magnet { top: 15%; right: -2%; left: auto; width: 50px; height: 60px; transform: rotate(18deg); }
-.essays-magnet { top: 4%; left: 92%; width: 58px; height: 47px; transform: rotate(9deg); }
-.gatherings-magnet { top: 4%; left: 64%; width: 72px; height: 44px; transform: rotate(-8deg); }
+.projects-magnet { top: 15%; right: -2%; left: auto; width: 50px; height: 60px; filter: drop-shadow(0 1px 2px #1113); transform: rotate(18deg); }
+.essays-magnet { top: auto; right: 6%; bottom: 4%; left: auto; width: 58px; height: 47px; transform: rotate(9deg); }
+.gatherings-magnet { top: 4%; left: 64%; width: 72px; height: 44px; filter: drop-shadow(0 3px 4px #1119); transform: rotate(-8deg); }
 
 /* Shared page details */
 .home-icon {
@@ -278,11 +278,12 @@ a { color: inherit; text-decoration: none; }
   .essays-card { top: 300px; left: 42vw; width: min(325px, 50vw); }
   .projects-card { top: 625px; right: 4vw; left: auto; width: min(306px, 46vw); }
   .gatherings-card { top: 925px; left: 18vw; width: min(299px, 45vw); }
-  .essays-title { top: 8%; left: 10%; width: 64%; height: 17%; }
+  .essays-title { top: 8%; left: 48%; width: 50%; height: 20%; }
+  .essays-title .card-hover-word { gap: clamp(3px, .8vw, 6px); }
   .projects-title { right: -3%; bottom: 0; left: 18%; width: 83%; height: 20%; }
   .projects-title .card-hover-word img { height: clamp(22px, 3.2vw, 30px); }
   .gatherings-title { bottom: 9%; left: 7%; width: 88%; height: 14%; }
-  .essays-magnet { top: -2%; left: 91%; width: 50px; height: 42px; }
+  .essays-magnet { top: auto; right: 5%; bottom: 4%; left: auto; width: 50px; height: 42px; }
   .projects-magnet { top: -6%; right: 7%; left: auto; width: 48px; height: 56px; }
   .gatherings-magnet { top: 1%; left: 70%; width: 58px; height: 39px; transform: rotate(-10deg); }
   .essay-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 24px; }
@@ -302,11 +303,12 @@ a { color: inherit; text-decoration: none; }
   .essays-card { top: 365px; left: 8vw; width: min(290px, 76vw); }
   .projects-card { top: 640px; right: 6vw; left: auto; width: min(285px, 74vw); }
   .gatherings-card { top: 930px; left: 14vw; width: min(285px, 74vw); }
-  .essays-title { top: 8%; left: 10%; width: 64%; height: 17%; }
+  .essays-title { top: 8%; left: 48%; width: 50%; height: 20%; }
+  .essays-title .card-hover-word { gap: clamp(3px, 1vw, 5px); }
   .projects-title { right: -3%; bottom: 0; left: 18%; width: 83%; height: 20%; }
   .projects-title .card-hover-word img { height: clamp(20px, 4.2vw, 25px); }
   .gatherings-title { bottom: 9%; left: 7%; width: 88%; height: 15%; }
-  .essays-magnet { top: -2%; left: 91%; width: 46px; height: 38px; }
+  .essays-magnet { top: auto; right: 5%; bottom: 4%; left: auto; width: 46px; height: 38px; }
   .projects-magnet { top: -7%; right: 7%; width: 46px; height: 55px; }
   .gatherings-magnet { top: 1%; left: 70%; width: 54px; height: 36px; transform: rotate(-10deg); }
   .essay-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 21px; }
