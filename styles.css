@@ -217,7 +217,9 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
 .painting-focus-8 img { object-position: center 50% !important; }
 .photography-photo-grid .pottery-photo-tile img { object-position: center 82%; }
 .event-grid .essay-cover { object-fit: cover; object-position: center; }
+.event-grid .tea-party-cover { object-position: center 90%; }
 .event-detail-subtitle { width: fit-content; max-width: min(900px, 100%); margin: 0 auto 10px; padding: 9px 13px; border-radius: 2px; background: #f2e4a4; color: #242722; font: 600 clamp(13px, 1.4vw, 17px)/1.5 var(--mono); letter-spacing: .035em; text-align: center; box-shadow: 0 2px 5px #17140f1c; }
+.event-long-description { display: block; width: min(940px, 100%); margin: 0 auto 16px; text-align: left; }
 .event-description-link { position: relative; z-index: 10; display: table; margin: 0 auto 26px; padding: 9px 13px; border-radius: 2px; background: #f2e4a4; color: #1c355e; box-shadow: 0 2px 5px #17140f1c; font: 700 clamp(13px, 1.4vw, 17px)/1.5 var(--mono); letter-spacing: .035em; text-align: center; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: pointer; pointer-events: auto; }
 .event-photo-grid { margin-top: 0; }
 .event-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 7px; margin: 0 auto 23px; }
