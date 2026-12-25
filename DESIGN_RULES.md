@@ -31,6 +31,7 @@ Use this as the art direction and interaction reference for future updates.
 
 - Keep category cards as links to their separate pages.
 - When publishing stylesheet edits, update the stylesheet query version in each HTML page so browsers fetch the latest CSS instead of reusing a cached copy.
+- Keep home photos in optimized display-size JPEG copies so the full-resolution supplied originals don't need to load on the landing page. Keep local system font stacks to avoid blocking first paint on external font requests.
 - Essay cards should open the specific Substack post. Show the first ten posts, then show “Load more” only when additional posts are available.
 - Keep the home icon on interior pages so visitors can return to the fridge.
 - Preserve accessible link names and useful image alt text when moving or restyling elements.
