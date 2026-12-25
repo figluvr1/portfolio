@@ -16,10 +16,19 @@ async function readArchivePage(pageCursor) {
   const target = `https://${publication}/api/v1/archive?${params}`;
   const url = `https://proxy.cors.dev/${target}`;
 
-  for (let attempt = 0; attempt < 4; attempt++) {
-    const response = await fetch(url, { signal: AbortSignal.timeout(20000) });
-    if (response.status === 429 && attempt < 3) {
-      await pause((attempt + 1) * 1800);
+  for (let attempt = 0; attempt < 2; attempt++) {
+    let response;
+    try {
+      response = await fetch(url, { cache: 'force-cache', signal: AbortSignal.timeout(12000) });
+    } catch (error) {
+      if (attempt === 0) {
+        await pause(500);
+        continue;
+      }
+      throw error;
+    }
+    if ((response.status === 429 || response.status >= 500) && attempt === 0) {
+      await pause(900);
       continue;
     }
     if (!response.ok) throw new Error(`Archive returned ${response.status}`);
@@ -53,7 +62,8 @@ function makeCard(post, index) {
     image.className = 'essay-cover';
     image.src = post.cover_image;
     image.alt = '';
-    image.loading = index < 10 ? 'eager' : 'lazy';
+    image.loading = 'lazy';
+    image.decoding = 'async';
     card.append(image);
   }
 
@@ -99,7 +109,7 @@ async function loadNextPage() {
   } catch (error) {
     console.error('Unable to load a Substack archive page.', error);
     if (!grid.children.length) status.textContent = 'Essays could not be loaded right now. Try refreshing this page.';
-    loadMoreButton.hidden = !cursor;
+    loadMoreButton.hidden = false;
     loadMoreButton.textContent = 'TRY AGAIN';
   } finally {
     loading = false;
