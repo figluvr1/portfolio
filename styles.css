@@ -96,10 +96,6 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
 .gatherings-title .card-hover-word img { filter: drop-shadow(0 2px 3px #17140e88) drop-shadow(0 0 2px #17140e66); }
 .projects-card { z-index: 4; top: 10vh; left: 69vw; width: min(338px, 30vw); }
 .gatherings-card { z-index: 3; top: 37vh; left: 52vw; width: min(319px, 24vw); transform: rotate(1.2deg); }
-.postcards-card { z-index: 6; top: 54vh; left: 75vw; width: min(260px, 20vw); padding: 0; background: transparent; transform: none; }
-.postcards-card .category-image { aspect-ratio: 1; object-fit: cover; }
-.postcards-card .card-hover-overlay { inset: 0; }
-.postcards-magnet { position: absolute; z-index: 4; top: -8%; left: 43%; width: clamp(46px, 5vw, 62px); height: auto; filter: drop-shadow(0 2px 3px #17140f66); transform: rotate(-7deg); pointer-events: none; }
 .essays-card { z-index: 5; top: 10vh; left: 31vw; width: min(364px, 32vw); }
 .category-image { display: block; width: 100%; height: auto; }
 .projects-card .category-image { transform: rotate(2deg); }
@@ -127,11 +123,6 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
 .party-cat-magnet { top: 48vh; left: 80vw; width: 58px; filter: drop-shadow(0 1px 2px #17140f40); transform: rotate(-6deg); }
 
 /* Postcards */
-.postcards-page { min-height: 100svh; padding: 105px 24px 60px; }
-.postcard-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 340px)); justify-content: center; gap: 28px; }
-.postcard-tile { position: relative; margin: 0; padding: 0; background: transparent; box-shadow: 0 5px 16px #17140f35; transform: none; }
-.postcard-tile img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
-.postcard-tile figcaption { position: absolute; right: 0; bottom: 0; left: 0; padding: 9px 8px; color: #fff; background: #25241fcc; font: italic 13px/1.2 var(--serif); text-align: center; }
 
 /* Shared page details */
 .home-icon {
@@ -201,7 +192,7 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
 .portfolio-page .section-heading h1 { margin: 0; font: 500 clamp(38px, 5vw, 58px)/1 var(--serif); letter-spacing: -.05em; }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-content: center; gap: 44px 38px; max-width: 900px; margin: 0 auto; }
 .project-paper-card { width: min(100%, 260px); justify-self: center; }
-.painting-project-cover { border: 1px solid #5b5144; background: radial-gradient(ellipse at 22% 27%, #c95039 0 13%, transparent 14%), radial-gradient(ellipse at 67% 22%, #e3b64f 0 15%, transparent 16%), radial-gradient(ellipse at 73% 73%, #53796e 0 19%, transparent 20%), radial-gradient(ellipse at 32% 73%, #58708d 0 18%, transparent 19%), linear-gradient(140deg, #e9d4a7, #be8d72 48%, #d6b88b); box-shadow: inset 0 0 24px #34281f55; }
+.painting-project-cover { object-fit: cover; object-position: center 96%; }
 .project-paper-art { position: relative; display: flex; width: 100%; height: 58%; flex: 0 0 58%; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
 .project-paper-art.book-art { transform: none; }
 .project-paper-art .art-small, .project-paper-art .art-byline { font-size: 6px; }
@@ -213,6 +204,16 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
 .project-detail-paper figcaption { padding: 14px 3px 2px; color: #242627; font: 600 14px/1.35 var(--mono); }
 .pottery-gallery-page { min-height: 100svh; padding: 105px 5vw 70px; }
 .pottery-photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: clamp(14px, 2.4vw, 32px); width: min(1280px, 100%); margin: 0 auto; }
+.painting-gallery-page, .photography-gallery-page { min-height: 100svh; padding: 105px 5vw 70px; }
+.painting-gallery-description { width: fit-content; max-width: 100%; margin: 0 auto 26px; padding: 9px 13px; background: #f2e4a4; color: #242722; font: 600 clamp(13px, 1.4vw, 17px)/1.5 var(--mono); letter-spacing: .035em; text-align: center; box-shadow: 0 2px 5px #17140f1c; }
+.painting-photo-grid, .photography-photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: clamp(14px, 2.4vw, 32px); width: min(1280px, 100%); margin: 0 auto; }
+.painting-photo-grid .pottery-photo-tile img, .photography-photo-grid .pottery-photo-tile img { object-position: center center; }
+.painting-focus-1 img, .painting-focus-4 img, .painting-focus-5 img { object-position: center bottom !important; }
+.painting-focus-2 img { object-position: center 25% !important; }
+.painting-focus-6 img { object-position: center 65% !important; }
+.painting-focus-7 img { object-position: center 45% !important; }
+.painting-focus-8 img { object-position: center 50% !important; }
+.photography-photo-grid .pottery-photo-tile img { object-position: center 82%; }
 .event-grid .essay-cover { object-fit: cover; object-position: center; }
 .event-detail-subtitle { width: fit-content; max-width: min(900px, 100%); margin: 0 auto 10px; padding: 9px 13px; border-radius: 2px; background: #f2e4a4; color: #242722; font: 600 clamp(13px, 1.4vw, 17px)/1.5 var(--mono); letter-spacing: .035em; text-align: center; box-shadow: 0 2px 5px #17140f1c; }
 .event-description-link { position: relative; z-index: 10; display: table; margin: 0 auto 26px; padding: 9px 13px; border-radius: 2px; background: #f2e4a4; color: #1c355e; box-shadow: 0 2px 5px #17140f1c; font: 700 clamp(13px, 1.4vw, 17px)/1.5 var(--mono); letter-spacing: .035em; text-align: center; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: pointer; pointer-events: auto; }
@@ -285,7 +286,6 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
   .essays-card { top: 300px; left: 42vw; width: min(325px, 50vw); }
   .projects-card { top: 625px; right: 4vw; left: auto; width: min(306px, 46vw); }
   .gatherings-card { top: 925px; left: 20vw; width: min(299px, 45vw); }
-  .postcards-card { top: 1110px; left: 63vw; width: min(220px, 30vw); }
   .essays-title { top: 8%; left: 48%; width: 50%; height: 20%; }
   .essays-title .card-hover-word { gap: clamp(3px, .8vw, 6px); }
   .essays-title .card-hover-word img { max-width: 11%; height: clamp(20px, 4.5vw, 29px); }
@@ -296,6 +296,7 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
   .essays-magnet { top: auto; right: 5%; bottom: 4%; left: auto; width: 50px; height: 42px; }
   .projects-magnet { top: -6%; right: 7%; left: auto; width: 48px; height: 56px; }
   .gatherings-magnet { top: 1%; left: 70%; width: 58px; height: 39px; transform: rotate(-10deg); }
+  .party-cat-magnet { top: 62%; left: 4%; width: 54px; transform: rotate(-6deg); }
   .tomato-magnet { top: 40%; left: 4%; width: 54px; transform: rotate(-8deg); }
   .pink-star-magnet { top: 78%; left: 80%; width: 58px; transform: rotate(-8deg); }
   .essay-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 24px; }
@@ -307,6 +308,8 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
   .feature-photo { height: 330px; padding: 13px; }
   .pottery-gallery-page { padding-right: 4vw; padding-left: 4vw; }
   .pottery-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .painting-gallery-page, .photography-gallery-page { padding-right: 4vw; padding-left: 4vw; }
+  .painting-photo-grid, .photography-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 }
 @media (max-width: 520px) {
   .fridge-home { min-height: 1420px; }
@@ -315,7 +318,6 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
   .essays-card { top: 365px; left: 8vw; width: min(290px, 76vw); }
   .projects-card { top: 640px; right: 6vw; left: auto; width: min(285px, 74vw); }
   .gatherings-card { top: 930px; left: 17vw; width: min(285px, 74vw); }
-  .postcards-card { top: 1170px; left: 55vw; width: min(200px, 42vw); }
   .pink-star-magnet { top: 76%; right: 3%; left: auto; width: 54px; transform: rotate(7deg); }
   .essays-title { top: 8%; left: 48%; width: 50%; height: 20%; }
   .essays-title .card-hover-word { gap: clamp(3px, 1vw, 5px); }
@@ -325,6 +327,7 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
   .essays-magnet { top: auto; right: 5%; bottom: 4%; left: auto; width: 46px; height: 38px; }
   .projects-magnet { top: -7%; right: 7%; width: 46px; height: 55px; }
   .gatherings-magnet { top: 1%; left: 70%; width: 54px; height: 36px; transform: rotate(-10deg); }
+  .party-cat-magnet { top: 60%; left: 3%; width: 52px; transform: rotate(-6deg); }
   .essay-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 21px; }
   .essay-card { padding: 9px 7px 8px; }
   .essay-cover { height: clamp(100px, 28vw, 135px); flex-basis: clamp(100px, 28vw, 135px); }
