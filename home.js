@@ -1,27 +1,6 @@
 const cards = document.querySelectorAll('.fridge-card');
 let topCardZ = 10;
 
-function typeProfileLines() {
-  const lines = [...document.querySelectorAll('.profile-sheet-name .typewriter-text, .profile-sheet-role .typewriter-text')];
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  let startDelay = 0;
-  lines.forEach((line) => {
-    const text = line.textContent;
-    line.textContent = '';
-    line.classList.add('is-typing');
-    [...text].forEach((character, index) => {
-      window.setTimeout(() => {
-        line.textContent += character;
-        if (index === text.length - 1) line.classList.remove('is-typing');
-      }, startDelay + index * 55);
-    });
-    startDelay += text.length * 55 + 250;
-  });
-}
-
-typeProfileLines();
-
 function rotationOf(element) {
   const transform = getComputedStyle(element).transform;
   if (!transform || transform === 'none') return 0;
@@ -41,7 +20,7 @@ function attachMagnetsAbovePhotos() {
     home.append(layer);
   }
 
-  const anchors = [...home.querySelectorAll('.rock-magnet, .profile-sheet-figure')]
+  const anchors = [...home.querySelectorAll('.rock-magnet, .profile-photo-pin')]
     .map((magnet) => {
       const owner = magnet.closest('.fridge-card');
       if (!owner || !owner.offsetWidth || !owner.offsetHeight) return null;

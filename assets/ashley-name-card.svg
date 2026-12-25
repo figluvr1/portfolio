@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 333" role="img" aria-labelledby="title">
+  <title id="title">Ashley Chang — Creative Technologist</title>
+  <defs>
+    <clipPath id="cardEdge"><path d="M4 4 506 3 507 328 3 330Z"/></clipPath>
+    <pattern id="paperPatch" width="28" height="28" patternUnits="userSpaceOnUse">
+      <image href="ashley-name-card-source.png" x="248" y="38" width="28" height="28" preserveAspectRatio="none"/>
+    </pattern>
+  </defs>
+  <g clip-path="url(#cardEdge)">
+    <image href="ashley-name-card-source.png" width="510" height="333" preserveAspectRatio="none"/>
+    <rect x="20" y="36" width="225" height="70" fill="url(#paperPatch)"/>
+    <rect x="225" y="126" width="260" height="66" fill="url(#paperPatch)"/>
+    <rect x="20" y="200" width="260" height="86" fill="url(#paperPatch)"/>
+    <rect x="306" y="204" width="190" height="52" fill="url(#paperPatch)"/>
+    <g fill="#263e68" font-family="Courier New, Courier, monospace" font-weight="700" letter-spacing="1.1">
+      <text x="28" y="69" font-size="24">ASHLEY CHANG</text>
+      <text x="28" y="97" font-size="17">CREATIVE TECHNOLOGIST</text>
+    </g>
+  </g>
+</svg>
