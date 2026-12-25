@@ -192,7 +192,9 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
 .portfolio-page .section-heading h1 { margin: 0; font: 500 clamp(38px, 5vw, 58px)/1 var(--serif); letter-spacing: -.05em; }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-content: center; gap: 44px 38px; max-width: 900px; margin: 0 auto; }
 .project-paper-card { width: min(100%, 260px); justify-self: center; }
-.painting-project-cover { object-fit: cover; object-position: center 96%; }
+.painting-project-cover { height: 190px; flex-basis: 190px; object-fit: cover; object-position: center 72%; }
+.pottery-project-card .essay-cover { object-fit: cover; object-position: center 50%; }
+.photography-project-cover { object-fit: cover; object-position: center 83%; }
 .project-paper-art { position: relative; display: flex; width: 100%; height: 58%; flex: 0 0 58%; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
 .project-paper-art.book-art { transform: none; }
 .project-paper-art .art-small, .project-paper-art .art-byline { font-size: 6px; }
@@ -301,6 +303,7 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
   .pink-star-magnet { top: 78%; left: 80%; width: 58px; transform: rotate(-8deg); }
   .essay-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 24px; }
   .card-hover-word img { height: clamp(18px, 3.2vw, 25px); }
+  .painting-project-cover { height: clamp(145px, 28vw, 180px); flex-basis: clamp(145px, 28vw, 180px); }
   .page-header { gap: 12px; }
   .bubble-heading { gap: 3px; height: 44px; }
   .bubble-heading img { height: 30px; max-width: 32px; }
