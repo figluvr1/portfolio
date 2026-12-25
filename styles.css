@@ -117,9 +117,13 @@ a { color: inherit; text-decoration: none; }
 .card-hover-word img { display: block; width: auto; max-width: 8.6%; min-width: 0; height: clamp(20px, 2.65vw, 34px); object-fit: contain; filter: drop-shadow(0 1px 1px #44371e66); transform: translateY(var(--letter-rise, 0)) rotate(var(--letter-tilt, 0deg)); transform-origin: 50% 54%; }
 .home-title { gap: clamp(1px, .5vw, 6px); }
 .fridge-title { position: absolute; z-index: 20; display: flex; align-items: center; justify-content: center; pointer-events: none; }
-.essays-title { top: 28vh; left: 38vw; width: min(270px, 28vw); }
-.projects-title { top: 6vh; left: 68vw; width: min(300px, 29vw); }
-.gatherings-title { top: 49vh; left: 6vw; width: min(310px, 32vw); }
+.essays-title { top: 29%; left: 8%; width: 62%; height: 15%; }
+.essays-title .card-hover-word { gap: clamp(1px, .25vw, 3px); }
+.projects-title { top: 15%; right: -3%; width: 15%; height: 68%; }
+.projects-title .card-hover-word { width: 100%; height: 100%; flex-direction: column; gap: clamp(1px, .25vw, 3px); }
+.projects-title .card-hover-word img { max-width: 95%; height: clamp(15px, 2.3vw, 28px); }
+.gatherings-title { bottom: 9%; left: 8%; width: 86%; height: 13%; }
+.gatherings-title .card-hover-word { gap: clamp(1px, .25vw, 3px); }
 .projects-card { top: 14vh; left: 68vw; width: min(338px, 32.5vw); }
 .gatherings-card { top: 54vh; left: 6vw; width: min(319px, 32vw); }
 .essays-card { top: 32vh; left: 38vw; width: min(364px, 35vw); }
@@ -265,9 +269,10 @@ a { color: inherit; text-decoration: none; }
   .essays-card { top: 300px; left: 42vw; width: min(325px, 50vw); }
   .projects-card { top: 625px; right: 4vw; left: auto; width: min(306px, 46vw); }
   .gatherings-card { top: 950px; left: 18vw; width: min(299px, 45vw); }
-  .essays-title { top: 260px; left: 42vw; width: 50vw; }
-  .projects-title { top: 585px; right: 4vw; left: auto; width: 44vw; }
-  .gatherings-title { top: 910px; left: 6vw; width: 40vw; }
+  .essays-title { top: 29%; left: 8%; width: 62%; height: 17%; }
+  .projects-title { top: 13%; right: -4%; width: 19%; height: 72%; }
+  .projects-title .card-hover-word img { height: clamp(16px, 2.8vw, 24px); }
+  .gatherings-title { bottom: 9%; left: 7%; width: 88%; height: 14%; }
   .essay-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
   .essay-card { height: 210px; }
   .card-hover-word img { height: clamp(18px, 3.2vw, 25px); }
@@ -285,9 +290,10 @@ a { color: inherit; text-decoration: none; }
   .essays-card { top: 390px; left: 5vw; width: min(266px, 65vw); }
   .projects-card { top: 630px; right: 5vw; left: auto; width: min(266px, 48vw); }
   .gatherings-card { top: 1035px; left: 22vw; width: min(266px, 65vw); }
-  .essays-title { top: 345px; left: 5vw; width: 60vw; }
-  .projects-title { top: 585px; right: 5vw; left: auto; width: 45vw; }
-  .gatherings-title { top: 990px; left: 6vw; width: 40vw; }
+  .essays-title { top: 29%; left: 8%; width: 62%; height: 17%; }
+  .projects-title { top: 12%; right: -5%; width: 21%; height: 74%; }
+  .projects-title .card-hover-word img { height: clamp(14px, 4.2vw, 19px); }
+  .gatherings-title { bottom: 9%; left: 7%; width: 88%; height: 15%; }
   .essay-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 17px; }
   .essay-card { height: 195px; padding: 9px 7px 8px; }
   .card-hover-word { gap: 2px; }
