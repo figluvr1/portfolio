@@ -34,3 +34,4 @@ Use this as the art direction and interaction reference for future updates.
 - Essay cards should open the specific Substack post. Show the first ten posts, then show “Load more” only when additional posts are available.
 - Keep the home icon on interior pages so visitors can return to the fridge.
 - Preserve accessible link names and useful image alt text when moving or restyling elements.
+- When Ashley asks to deploy, commit and push the current workspace, wait for the Pages build and deploy jobs to succeed, then verify the live URL reflects that commit before saying it is deployed.
