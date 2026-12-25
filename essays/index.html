@@ -10,13 +10,17 @@
 </head>
 <body class="essays-page">
   <main>
-    <a class="home-icon" href="../index.html" aria-label="Return home" title="Home"><img src="../assets/home-house.png" alt="" /></a>
+    <header class="page-header">
+      <a class="home-icon" href="../index.html" aria-label="Return home" title="Home"><img src="../assets/home-house.png" alt="" /></a>
+      <h1 class="bubble-heading" data-word="ESSAYS"><span class="visually-hidden">Essays</span></h1>
+    </header>
     <section class="essays-section" aria-label="Essays">
       <p class="essay-status" role="status">Loading essays…</p>
       <div class="essay-grid" aria-live="polite"></div>
       <button class="load-more" type="button" hidden>LOAD MORE</button>
     </section>
   </main>
+  <script src="../page-heading.js" defer></script>
   <script src="essays.js"></script>
 </body>
 </html>
