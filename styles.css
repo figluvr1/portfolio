@@ -222,6 +222,8 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
 .event-long-description { display: block; width: min(940px, 100%); margin: 0 auto 16px; text-align: left; }
 .event-description-link { position: relative; z-index: 10; display: table; margin: 0 auto 26px; padding: 9px 13px; border-radius: 2px; background: #f2e4a4; color: #1c355e; box-shadow: 0 2px 5px #17140f1c; font: 700 clamp(13px, 1.4vw, 17px)/1.5 var(--mono); letter-spacing: .035em; text-align: center; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: pointer; pointer-events: auto; }
 .event-photo-grid { margin-top: 0; }
+.poem-full-photo { width: min(760px, 100%); margin: clamp(22px, 4vw, 44px) auto 0; }
+.poem-full-photo img { display: block; width: 100%; height: auto; object-fit: contain; }
 .event-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 7px; margin: 0 auto 23px; }
 .event-title-word { height: auto; margin: 0; gap: 2px; }
 .event-title-word img { height: clamp(23px, 3.1vw, 38px); max-width: 39px; }
