@@ -96,9 +96,9 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
 .gatherings-title .card-hover-word img { filter: drop-shadow(0 2px 3px #17140e88) drop-shadow(0 0 2px #17140e66); }
 .projects-card { z-index: 4; top: 10vh; left: 69vw; width: min(338px, 30vw); }
 .gatherings-card { z-index: 3; top: 37vh; left: 52vw; width: min(319px, 24vw); transform: rotate(1.2deg); }
-.postcards-card { z-index: 6; top: 54vh; left: 75vw; width: min(260px, 20vw); padding: 8px 8px 25px; background: #f5f1e8; transform: rotate(-2deg); }
+.postcards-card { z-index: 6; top: 54vh; left: 75vw; width: min(260px, 20vw); padding: 0; background: transparent; transform: none; }
 .postcards-card .category-image { aspect-ratio: 1; object-fit: cover; }
-.postcards-card .card-hover-overlay { inset: 8px 8px 25px; }
+.postcards-card .card-hover-overlay { inset: 0; }
 .postcards-magnet { position: absolute; z-index: 4; top: -8%; left: 43%; width: clamp(46px, 5vw, 62px); height: auto; filter: drop-shadow(0 2px 3px #17140f66); transform: rotate(-7deg); pointer-events: none; }
 .essays-card { z-index: 5; top: 10vh; left: 31vw; width: min(364px, 32vw); }
 .category-image { display: block; width: 100%; height: auto; }
@@ -129,9 +129,9 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
 /* Postcards */
 .postcards-page { min-height: 100svh; padding: 105px 24px 60px; }
 .postcard-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 340px)); justify-content: center; gap: 28px; }
-.postcard-tile { position: relative; margin: 0; padding: 10px 10px 38px; background: #f5f1e8; box-shadow: 0 5px 16px #17140f35; transform: rotate(-1.4deg); }
+.postcard-tile { position: relative; margin: 0; padding: 0; background: transparent; box-shadow: 0 5px 16px #17140f35; transform: none; }
 .postcard-tile img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
-.postcard-tile figcaption { position: absolute; right: 10px; bottom: 9px; left: 10px; color: #39362e; font: italic 13px/1.2 var(--serif); text-align: center; }
+.postcard-tile figcaption { position: absolute; right: 0; bottom: 0; left: 0; padding: 9px 8px; color: #fff; background: #25241fcc; font: italic 13px/1.2 var(--serif); text-align: center; }
 
 /* Shared page details */
 .home-icon {
@@ -201,6 +201,7 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
 .portfolio-page .section-heading h1 { margin: 0; font: 500 clamp(38px, 5vw, 58px)/1 var(--serif); letter-spacing: -.05em; }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-content: center; gap: 44px 38px; max-width: 900px; margin: 0 auto; }
 .project-paper-card { width: min(100%, 260px); justify-self: center; }
+.painting-project-cover { border: 1px solid #5b5144; background: radial-gradient(ellipse at 22% 27%, #c95039 0 13%, transparent 14%), radial-gradient(ellipse at 67% 22%, #e3b64f 0 15%, transparent 16%), radial-gradient(ellipse at 73% 73%, #53796e 0 19%, transparent 20%), radial-gradient(ellipse at 32% 73%, #58708d 0 18%, transparent 19%), linear-gradient(140deg, #e9d4a7, #be8d72 48%, #d6b88b); box-shadow: inset 0 0 24px #34281f55; }
 .project-paper-art { position: relative; display: flex; width: 100%; height: 58%; flex: 0 0 58%; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
 .project-paper-art.book-art { transform: none; }
 .project-paper-art .art-small, .project-paper-art .art-byline { font-size: 6px; }
@@ -248,7 +249,7 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
 
 /* About */
 .about-paper-page { min-height: 100svh; padding: 72px 20px 40px; }
-.about-page-header { position: relative; top: auto; left: auto; width: max-content; margin: -63px auto 20px; }
+.about-page-header { position: fixed; top: 9px; left: 16px; width: auto; margin: 0; }
 .about-card-layout { display: flex; align-items: center; justify-content: center; gap: clamp(26px, 6vw, 84px); width: min(100%, 1080px); margin: 0 auto 70px; }
 .about-hover-card { position: relative; isolation: isolate; transition: filter .2s ease, transform .2s ease; }
 .about-hover-card::after { position: absolute; z-index: 3; inset: 0; border-radius: 2px; background: #f2d979; content: ''; opacity: 0; mix-blend-mode: multiply; pointer-events: none; transition: opacity .2s ease; }
@@ -259,6 +260,7 @@ a { color: inherit; text-decoration: none; cursor: url('assets/cursor-miffy.png?
 .about-paper-copy { position: absolute; top: 48%; left: 21%; width: 62%; margin: 0; color: #343228; font: 600 clamp(14px, 3vw, 19px)/1.55 var(--typewriter); letter-spacing: .015em; text-align: center; }
 .about-reading-log { flex: 0 1 275px; width: min(275px, 30vw); margin: 0; transform: rotate(.65deg); }
 .reading-log-paper { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 12px #17150f40); }
+.reading-log-magnet { position: absolute; z-index: 4; top: -4%; left: 45%; width: clamp(38px, 8vw, 55px); height: auto; transform: rotate(8deg); filter: drop-shadow(0 2px 3px #17140f70); }
 .reading-log-entries { position: absolute; top: 24.5%; left: 2.2%; width: 95.6%; height: 16.8%; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); color: #2a3040; font: 700 clamp(8px, 1.75vw, 11px)/1.25 var(--typewriter); }
 .reading-log-row { display: grid; grid-template-columns: 25% 75%; align-items: center; min-width: 0; }
 .reading-log-month, .reading-log-title { min-width: 0; padding: 0 5px; }
