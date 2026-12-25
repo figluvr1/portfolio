@@ -1,5 +1,6 @@
-document.querySelectorAll('.bubble-heading[data-word]').forEach((heading) => {
+document.querySelectorAll('.bubble-heading[data-word], .card-hover-word[data-word]').forEach((heading) => {
   const word = heading.dataset.word.toUpperCase();
+  const assetBase = heading.dataset.assetBase || '../assets/bubble-letters/';
   let seed = [...word].reduce((value, letter) => (value * 31 + letter.charCodeAt(0)) >>> 0, 17);
   const random = () => {
     seed = (seed * 1664525 + 1013904223) >>> 0;
@@ -8,7 +9,7 @@ document.querySelectorAll('.bubble-heading[data-word]').forEach((heading) => {
 
   [...word].forEach((letter, index) => {
     const glyph = document.createElement('img');
-    glyph.src = `../assets/bubble-letters/${letter}.png`;
+    glyph.src = `${assetBase}${letter}.png`;
     glyph.alt = '';
     glyph.draggable = false;
     glyph.setAttribute('aria-hidden', 'true');
