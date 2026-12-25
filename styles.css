@@ -57,11 +57,11 @@ a { color: inherit; text-decoration: none; }
 .profile-sheet-figure {
   position: absolute;
   z-index: 4;
-  top: 35%;
-  right: 13%;
+  top: 8%;
+  right: 44%;
   width: 12%;
   height: auto;
-  transform: rotate(8deg);
+  transform: rotate(-10deg);
   filter: drop-shadow(0 2px 2px #25241f66);
   pointer-events: none;
 }
