@@ -1,4 +1,5 @@
 const cards = document.querySelectorAll('.fridge-card');
+let topCardZ = 10;
 
 cards.forEach((card) => {
   let pointerId = null;
@@ -7,6 +8,7 @@ cards.forEach((card) => {
   let cardX = 0;
   let cardY = 0;
   let moved = false;
+  let raised = false;
   let suppressClick = false;
 
   card.addEventListener('pointerdown', (event) => {
@@ -17,6 +19,7 @@ cards.forEach((card) => {
     cardX = Number(card.dataset.dragX || 0);
     cardY = Number(card.dataset.dragY || 0);
     moved = false;
+    raised = false;
     card.setPointerCapture(pointerId);
   });
 
@@ -31,6 +34,10 @@ cards.forEach((card) => {
       card.dataset.dragX = String(cardX + dx);
       card.dataset.dragY = String(cardY + dy);
       card.style.translate = `${cardX + dx}px ${cardY + dy}px`;
+      if (!raised) {
+        card.style.zIndex = String(++topCardZ);
+        raised = true;
+      }
       card.classList.add('is-dragging');
     }
   });
