@@ -4,9 +4,9 @@ A small, static portfolio site. Open `index.html` in a browser to preview it; th
 
 ## Personalize it
 
-- The home page uses a fridge-board layout: a pinned profile sheet and scattered clickable photo cards for Essays, Projects, and Gatherings.
+- The home page uses a fridge-board layout: a pinned profile sheet and scattered clickable photo cards for Essays, Projects, and Events.
 - The profile sheet links to `about/index.html`; its small figurine magnet is `assets/magnet-girl.png`.
-- The Essays, Projects, Gatherings, and About headers use individual transparent glyphs in `assets/bubble-letters/`.
+- The Essays, Projects, Events, and About headers use individual transparent glyphs in `assets/bubble-letters/`.
 - `assets/profile-sheet.png` is the cleaned embossed sheet; the portrait crop, replacement lettering, and inset pearl magnet are layered in HTML and CSS.
 - The home photo cards keep their category names visible in the bubble-letter tiles. The girl figurine and pink lamp remain as magnets.
 - Drag the home photo cards around the fridge; their authored positions return when the page is reloaded.

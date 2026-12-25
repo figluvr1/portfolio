@@ -126,6 +126,7 @@ a { color: inherit; text-decoration: none; }
 .fridge-title { position: absolute; z-index: 20; display: flex; align-items: center; justify-content: center; pointer-events: none; }
 .essays-title { top: 8%; left: 48%; width: 50%; height: 19%; }
 .essays-title .card-hover-word { justify-content: flex-start; gap: clamp(4px, .75vw, 12px); }
+.essays-title .card-hover-word img { max-width: 11%; height: clamp(25px, 3vw, 40px); }
 .projects-title { right: -3%; bottom: 0; left: 28%; width: 75%; height: 18%; }
 .projects-title .card-hover-word { gap: clamp(1px, .25vw, 3px); }
 .projects-title .card-hover-word img { max-width: 9.5%; height: clamp(24px, 3vw, 38px); filter: drop-shadow(0 2px 2px #16120fee) drop-shadow(0 0 1px #16120e); }
@@ -148,7 +149,7 @@ a { color: inherit; text-decoration: none; }
   filter: drop-shadow(0 2px 3px #1118);
   transform: rotate(-17deg);
 }
-.projects-magnet { top: 15%; right: -2%; left: auto; width: 50px; height: 60px; filter: drop-shadow(0 1px 2px #1113); transform: rotate(18deg); }
+.projects-magnet { top: 15%; right: -2%; left: auto; width: 50px; height: 60px; filter: drop-shadow(0 1px 1px #1111); transform: rotate(18deg); }
 .essays-magnet { top: auto; right: 6%; bottom: 4%; left: auto; width: 58px; height: 47px; transform: rotate(9deg); }
 .gatherings-magnet { top: 4%; left: 64%; width: 72px; height: 44px; filter: drop-shadow(0 3px 4px #1119); transform: rotate(-8deg); }
 
@@ -235,7 +236,7 @@ a { color: inherit; text-decoration: none; }
 .book-art strong i { color: #ab5849; font-weight: 500; }
 .book-illustration { position: absolute; right: 10px; bottom: 7px; z-index: 1; color: #b65c46; font-size: 25px; }
 
-/* Gatherings */
+/* Events */
 .gathering-page { min-height: 100svh; }
 .gathering-feature { min-height: 100svh; display: grid; grid-template-columns: minmax(210px, .8fr) 1fr; align-items: center; gap: 8vw; padding: 72px 16vw; }
 .feature-photo { position: relative; height: 400px; padding: 18px; border: 1px solid #8c867a66; background: #f5f1e8; box-shadow: 0 4px 13px #54482d20; transform: rotate(-2deg); }
@@ -280,6 +281,7 @@ a { color: inherit; text-decoration: none; }
   .gatherings-card { top: 925px; left: 18vw; width: min(299px, 45vw); }
   .essays-title { top: 8%; left: 48%; width: 50%; height: 20%; }
   .essays-title .card-hover-word { gap: clamp(3px, .8vw, 6px); }
+  .essays-title .card-hover-word img { max-width: 11%; height: clamp(20px, 4.5vw, 29px); }
   .projects-title { right: -3%; bottom: 0; left: 18%; width: 83%; height: 20%; }
   .projects-title .card-hover-word img { height: clamp(22px, 3.2vw, 30px); }
   .gatherings-title { bottom: 9%; left: 7%; width: 88%; height: 14%; }

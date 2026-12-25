@@ -16,7 +16,7 @@ Use this as the art direction and interaction reference for future updates.
 - Keep each draggable photo, its magnet, and its bubble-letter category title inside the same `.fridge-card` element. Drag the wrapper so all three stay together.
 - Magnets may be crooked or partly outside the photo, but must stay attached to their photo and avoid the photo's main subject.
 - On drag, raise the moved card above the others and leave it there for the current page session. A refresh returns every card to its authored position and stacking order; don't save drag positions to local storage.
-- Keep the profile sheet, Essays, Projects, and Gatherings spaced across the page on desktop. At phone sizes, make a deliberate staggered layout with enough room for every card and title.
+- Keep the profile sheet, Essays, Projects, and Events spaced across the page on desktop. At phone sizes, make a deliberate staggered layout with enough room for every card and title.
 - Check magnet and title placement at mobile sizes as well as desktop. Don't shrink the lettering until it becomes hard to recognize.
 
 ## Type and content
