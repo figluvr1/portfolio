@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
 
 :root {
   --paper: #eee9df;
@@ -83,18 +83,22 @@ a { color: inherit; text-decoration: none; }
 .profile-sheet-card .card-hover-overlay { z-index: 2; }
 .profile-sheet-card:hover .card-hover-overlay, .profile-sheet-card:focus-visible .card-hover-overlay { opacity: 1; }
 .profile-sheet-name {
-  left: 15%;
-  width: 70%;
+  left: 10%;
+  width: 80%;
   top: 74%;
-  font: italic 500 clamp(15px, 1.72vw, 21px)/1.2 var(--serif);
-  letter-spacing: .01em;
+  color: #49443e;
+  font: 500 clamp(12px, 1.55vw, 19px)/1.15 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+  letter-spacing: .075em;
+  text-transform: uppercase;
 }
 .profile-sheet-role {
   left: 10%;
   width: 80%;
   top: 81%;
-  font: italic 500 clamp(10px, 1.2vw, 15px)/1.3 var(--serif);
-  letter-spacing: .015em;
+  color: #49443e;
+  font: 500 clamp(8px, .96vw, 12px)/1.3 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+  letter-spacing: .09em;
+  text-transform: uppercase;
 }
 .fridge-categories { position: static; width: auto; }
 .fridge-card {
@@ -113,6 +117,8 @@ a { color: inherit; text-decoration: none; }
 .fridge-card { touch-action: none; cursor: grab; }
 .fridge-card.is-dragging { z-index: 8; cursor: grabbing; transition: none; }
 .fridge-card.is-placed { z-index: 7; }
+.profile-sheet-card.fridge-card { z-index: 2; box-shadow: none; }
+.profile-sheet-card.fridge-card:hover { box-shadow: none; }
 .card-hover-overlay { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; background: #25241fcc; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
 .card-hover-word { display: flex; width: 100%; flex-wrap: nowrap; align-items: center; justify-content: center; gap: clamp(1px, .45vw, 5px); }
 .card-hover-word img { display: block; width: auto; max-width: 8.6%; min-width: 0; height: clamp(20px, 2.65vw, 34px); object-fit: contain; filter: drop-shadow(0 1px 1px #44371e66); transform: translateY(var(--letter-rise, 0)) rotate(var(--letter-tilt, 0deg)); transform-origin: 50% 54%; }
@@ -276,6 +282,9 @@ a { color: inherit; text-decoration: none; }
   .projects-title { right: -3%; bottom: 0; left: 18%; width: 83%; height: 20%; }
   .projects-title .card-hover-word img { height: clamp(22px, 3.2vw, 30px); }
   .gatherings-title { bottom: 9%; left: 7%; width: 88%; height: 14%; }
+  .essays-magnet { top: -2%; left: 91%; width: 50px; height: 42px; }
+  .projects-magnet { top: -6%; right: 7%; left: auto; width: 48px; height: 56px; }
+  .gatherings-magnet { top: 1%; left: 70%; width: 58px; height: 39px; transform: rotate(-10deg); }
   .essay-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 24px; }
   .essay-card { height: 210px; }
   .card-hover-word img { height: clamp(18px, 3.2vw, 25px); }
@@ -287,16 +296,19 @@ a { color: inherit; text-decoration: none; }
 }
 @media (max-width: 520px) {
   .fridge-home { min-height: 1420px; }
-  .profile-sheet-card { top: 30px; left: 6vw; width: min(215px, 58vw); }
-  .profile-sheet-name { font-size: clamp(15px, 4.5vw, 19px); }
-  .profile-sheet-role { font-size: clamp(10px, 3vw, 13px); }
-  .essays-card { top: 390px; left: 5vw; width: min(266px, 65vw); }
-  .projects-card { top: 630px; right: 5vw; left: auto; width: min(266px, 48vw); }
-  .gatherings-card { top: 1015px; left: 22vw; width: min(266px, 65vw); }
+  .profile-sheet-card { top: 24px; left: 5vw; width: min(215px, 58vw); }
+  .profile-sheet-name { font-size: clamp(12px, 3.3vw, 15px); }
+  .profile-sheet-role { font-size: clamp(8px, 2.25vw, 10px); }
+  .essays-card { top: 365px; left: 8vw; width: min(290px, 76vw); }
+  .projects-card { top: 640px; right: 6vw; left: auto; width: min(285px, 74vw); }
+  .gatherings-card { top: 930px; left: 14vw; width: min(285px, 74vw); }
   .essays-title { top: 8%; left: 10%; width: 64%; height: 17%; }
   .projects-title { right: -3%; bottom: 0; left: 18%; width: 83%; height: 20%; }
   .projects-title .card-hover-word img { height: clamp(20px, 4.2vw, 25px); }
   .gatherings-title { bottom: 9%; left: 7%; width: 88%; height: 15%; }
+  .essays-magnet { top: -2%; left: 91%; width: 46px; height: 38px; }
+  .projects-magnet { top: -7%; right: 7%; width: 46px; height: 55px; }
+  .gatherings-magnet { top: 1%; left: 70%; width: 54px; height: 36px; transform: rotate(-10deg); }
   .essay-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 21px; }
   .essay-card { height: 195px; padding: 9px 7px 8px; }
   .card-hover-word { gap: 2px; }
