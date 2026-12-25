@@ -149,15 +149,15 @@ a { color: inherit; text-decoration: none; }
 .essays-section { min-height: 100svh; padding: 102px 7vw 72px; }
 .essay-status { margin: 0 0 25px; color: #282720; font: 700 8px var(--mono); letter-spacing: .05em; text-align: center; }
 .essay-status[hidden] { display: none; }
-.essay-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 38px 32px; max-width: 1120px; margin: 0 auto; }
+.essay-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px 28px; max-width: 1120px; margin: 0 auto; }
 .essay-card {
   position: relative;
   display: flex;
-  height: 290px;
+  height: 230px;
   min-width: 0;
   flex-direction: column;
   overflow: visible;
-  padding: 14px 10px 12px;
+  padding: 13px 11px 11px;
   border: 0;
   background: url('assets/essay-paper.png') center / 100% 100% no-repeat;
   box-shadow: 0 5px 11px #17191a38;
@@ -168,7 +168,7 @@ a { color: inherit; text-decoration: none; }
 .essay-card:hover { transform: translateY(-3px) rotate(0); }
 .essay-card::before { content: none; }
 .essay-pin { position: absolute; z-index: 4; top: 9px; left: var(--pin-x, 50%); width: 35px; height: 35px; object-fit: contain; filter: drop-shadow(0 2px 2px #17171775); transform: translateX(-50%); }
-.essay-cover { display: block; width: 100%; height: 66%; flex: 0 0 66%; object-fit: cover; filter: saturate(.76) contrast(.97); box-shadow: 0 1px 2px #17191a30; }
+.essay-cover { display: block; width: 100%; height: 58%; flex: 0 0 58%; object-fit: contain; object-position: center; filter: saturate(.76) contrast(.97); }
 .essay-info { min-height: 0; flex: 1; overflow: hidden; padding: 9px 2px 0; text-align: left; }
 .essay-date { display: block; margin: 0 0 5px; color: #242627; font: 700 7px/1.3 var(--mono); letter-spacing: .06em; }
 .essay-card h2 { margin: 0; color: #242627; font: 600 9px/1.35 var(--mono); letter-spacing: .015em; }
@@ -237,7 +237,7 @@ a { color: inherit; text-decoration: none; }
 .about-links a:hover { color: var(--ink); }
 
 @media (max-width: 900px) {
-  .essay-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 26px; }
+  .essay-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
   .work-section { padding-right: 8vw; padding-left: 8vw; }
 }
 @media (max-width: 760px) {
@@ -247,8 +247,8 @@ a { color: inherit; text-decoration: none; }
   .essays-card { top: 300px; left: 42vw; width: min(250px, 38vw); }
   .projects-card { top: 465px; left: 58vw; width: min(235px, 36vw); }
   .gatherings-card { top: 665px; left: 20vw; width: min(230px, 36vw); }
-  .essay-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; }
-  .essay-card { height: 245px; }
+  .essay-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+  .essay-card { height: 210px; }
   .page-header { gap: 12px; }
   .bubble-heading { gap: 3px; height: 44px; }
   .bubble-heading img { height: 30px; max-width: 32px; }
@@ -262,7 +262,7 @@ a { color: inherit; text-decoration: none; }
   .projects-card { top: 555px; right: 5vw; left: auto; width: min(205px, 49vw); }
   .gatherings-card { top: 785px; left: 28vw; width: min(205px, 49vw); }
   .essay-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 17px; }
-  .essay-card { height: 225px; padding: 10px 7px 9px; }
+  .essay-card { height: 195px; padding: 9px 7px 8px; }
   .essay-info { padding-top: 8px; }
   .essays-section { padding: 88px 5vw 50px; }
   .work-section { padding: 68px 7vw; }
@@ -275,6 +275,8 @@ a { color: inherit; text-decoration: none; }
   .page-header { gap: 9px; }
   .bubble-heading { gap: 2px; }
   .bubble-heading img { height: 24px; max-width: 27px; }
+  .essay-grid { grid-template-columns: 1fr; }
+  .essay-card { height: 205px; }
 }
 
 /* Cards stay in their authored positions after a reload; dragging is temporary. */
