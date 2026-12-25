@@ -100,19 +100,22 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 2px 5px #15141030, 0 9px 17px #10100e35;
   transition: transform .2s ease, box-shadow .2s ease;
 }
-.fridge-card:hover { z-index: 4; box-shadow: 0 4px 7px #1113, 0 16px 24px #1115; }
+.fridge-card:hover { box-shadow: 0 4px 7px #1113, 0 16px 24px #1115; }
 .fridge-card { touch-action: none; cursor: grab; }
 .fridge-card.is-dragging { z-index: 8; cursor: grabbing; transition: none; }
-.fridge-card.is-placed { z-index: 3; }
+.fridge-card.is-placed { z-index: auto; }
 .card-hover-overlay { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; background: #25241fcc; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
-.fridge-card .card-hover-overlay { inset: auto 8% 9%; min-height: 0; padding: 0; background: transparent; opacity: 1; }
+.fridge-card .card-hover-overlay { z-index: 10; inset: auto 8% 9%; min-height: 0; padding: 0; background: transparent; opacity: 1; }
 .card-hover-word { display: flex; width: 100%; flex-wrap: nowrap; align-items: center; justify-content: center; gap: clamp(1px, .45vw, 5px); }
 .card-hover-word img { display: block; width: auto; max-width: 8.6%; min-width: 0; height: clamp(20px, 2.65vw, 34px); object-fit: contain; filter: drop-shadow(0 1px 1px #44371e66); transform: translateY(var(--letter-rise, 0)) rotate(var(--letter-tilt, 0deg)); transform-origin: 50% 54%; }
 .home-title { gap: clamp(1px, .5vw, 6px); }
-.projects-card { top: 14vh; left: 68vw; width: min(338px, 32.5vw); transform: rotate(2deg); }
-.gatherings-card { top: 55vh; left: 60vw; width: min(319px, 31.2vw); transform: rotate(-1.2deg); }
-.essays-card { top: 32vh; left: 38vw; width: min(364px, 35vw); transform: rotate(-2.3deg); }
+.projects-card { top: 14vh; left: 68vw; width: min(338px, 32.5vw); }
+.gatherings-card { top: 55vh; left: 60vw; width: min(319px, 31.2vw); }
+.essays-card { top: 32vh; left: 38vw; width: min(364px, 35vw); }
 .category-image { display: block; width: 100%; height: auto; }
+.projects-card .category-image { transform: rotate(2deg); }
+.gatherings-card .category-image { transform: rotate(-1.2deg); }
+.essays-card .category-image { transform: rotate(-2.3deg); }
 .rock-magnet {
   position: absolute;
   z-index: 3;
