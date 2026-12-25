@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 736 981">
+  <defs>
+    <mask id="paper-cutout" maskUnits="userSpaceOnUse" x="0" y="0" width="736" height="981">
+      <rect width="736" height="981" fill="black" />
+      <path fill="white" d="M147 168 L635 194 L667 795 L146 852 L135 761 L87 239 Z" />
+      <path fill="white" d="M218 146 L636 196 L641 310 L640 423 L644 578 L643 749 L581 813 L177 761 L164 750 L168 672 L173 584 L178 496 L184 408 L190 321 L201 239 Z" />
+      <path fill="white" d="M477 151 L594 173 L596 222 L586 244 L574 248 L558 241 L495 235 L479 231 L462 224 L466 183 Z" />
+      <path fill="white" d="M492 223 L511 186 L520 164 L522 145 L520 117 Q520 103 530 97 Q541 91 551 98 Q559 103 561 112 L579 116 Q586 118 584 127 L579 143 L557 184 L551 216 L542 223 Z" />
+      <path fill="black" d="M531 112 Q537 106 544 111 Q551 115 552 126 Q554 139 549 155 L543 174 L535 170 L541 147 Q544 135 541 121 Q539 115 535 116 Q531 118 532 127 L533 145 Q534 158 528 171 L519 193 L511 190 L520 166 Q525 154 525 142 L524 123 Q524 116 531 112 Z" />
+    </mask>
+  </defs>
+  <image href="about-paper-source.png" width="736" height="981" mask="url(#paper-cutout)" />
+</svg>
